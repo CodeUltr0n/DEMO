@@ -1,0 +1,150 @@
+/* ==========================================================================
+   VINEYARD-STYLE LUXURY MOTION (Slowed Timings & Reduced-Motion Guards)
+   Core spring physics, scroll portals, and staggers are driven by Framer Motion (`motion`)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-settle {
+    from {
+      transform: scale(1.07);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes fade-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-portal-frame img {
+    animation: hero-settle 2.1s var(--ease-silk) both;
+  }
+
+  .hero-copy > *,
+  .floating-pill-finder {
+    animation: fade-rise 1.1s var(--ease-luxury) both;
+  }
+
+  .hero-copy > :nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  .hero-copy > :nth-child(2) {
+    animation-delay: 0.22s;
+  }
+  .floating-pill-finder {
+    animation-delay: 0.34s;
+  }
+
+  /* Full-screen Split Menu Dialog Entry/Exit */
+  dialog.split-menu-dialog {
+    transition:
+      opacity 0.56s var(--ease-luxury),
+      transform 0.56s var(--ease-luxury),
+      display 0.56s,
+      overlay 0.56s;
+    transition-behavior: allow-discrete;
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+
+  dialog.split-menu-dialog[open] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @starting-style {
+    dialog.split-menu-dialog[open] {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+  }
+
+  /* Native Modal Dialogs Smooth Top-Layer Transition */
+  dialog.ht-dialog {
+    transition:
+      opacity 0.48s var(--ease-luxury),
+      transform 0.48s var(--ease-luxury),
+      display 0.48s,
+      overlay 0.48s;
+    transition-behavior: allow-discrete;
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+
+  dialog.ht-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.ht-dialog[open] {
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+    }
+  }
+
+  dialog.ht-dialog::backdrop,
+  dialog.split-menu-dialog::backdrop {
+    transition:
+      opacity 0.48s var(--ease-luxury),
+      display 0.48s,
+      overlay 0.48s;
+    transition-behavior: allow-discrete;
+    opacity: 0;
+  }
+
+  dialog.ht-dialog[open]::backdrop,
+  dialog.split-menu-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.ht-dialog[open]::backdrop,
+    dialog.split-menu-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* View Transitions for Filtered Package Grid */
+  ::view-transition-old(packages-grid),
+  ::view-transition-new(packages-grid) {
+    animation-duration: 0.52s;
+    animation-timing-function: var(--ease-luxury);
+  }
+
+  /* Smooth FAQ Accordion Expand */
+  @supports (interpolate-size: allow-keywords) {
+    .faq-item {
+      interpolate-size: allow-keywords;
+    }
+
+    .faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow-y: clip;
+      transition:
+        block-size 0.56s var(--ease-luxury),
+        opacity 0.45s var(--ease-luxury),
+        content-visibility 0.56s;
+      transition-behavior: allow-discrete;
+    }
+
+    .faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+
+  .reveal-on-scroll.is-motion-ready {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}

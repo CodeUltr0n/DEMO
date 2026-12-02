@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light;
+
+  /* Vineyard-Inspired Gallery Palette (Zero Brown — Crisp Charcoal, Alabaster & Botanical Forest) */
+  --color-white: #ffffff;
+  --color-alabaster: #f9f8f5;
+  --color-stone-100: #f1f0ec;
+  --color-stone-200: #e2e1dc;
+  --color-sage: #c3cfc6;
+  --color-sage-deep: #8fa394;
+
+  --color-charcoal-950: #141615;
+  --color-charcoal-900: #1b1e1c;
+  --color-forest-900: #182b23;
+  --color-forest-800: #223b30;
+
+  /* Primary Botanical Accent (Replaces Brown/Terracotta) */
+  --color-accent: #182b23;
+  --color-accent-hover: #0f1d17;
+  --color-gold-300: #dfd6c3;
+
+  /* Semantic Ink & Hairlines */
+  --ink-primary: #161817;
+  --ink-secondary: #535654;
+  --ink-muted: #6c706d;
+  --ink-on-dark: #f7f7f5;
+  --ink-on-dark-muted: #c2c6c3;
+  --border-hairline: #e2e3df;
+  --border-control: #6b706d;
+  --focus-ring: #182b23;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 82rem;
+  --gutter: clamp(1.25rem, 3.2vw, 3.5rem);
+  --header-height: 4.25rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-floating: 0 22px 54px -18px rgba(20, 22, 21, 0.28);
+  --shadow-card: 0 12px 32px -18px rgba(20, 22, 21, 0.14);
+  --shadow-modal: 0 30px 70px -20px rgba(20, 22, 21, 0.35);
+
+  /* Luxury Inertia Curves (Unhurried Slow Deceleration) */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 0.36s;
+  --duration-mid: 0.68s;
+  --duration-slow: 1.15s;
+}

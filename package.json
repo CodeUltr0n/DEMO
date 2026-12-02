@@ -1,0 +1,20 @@
+{
+  "name": "holidaytree-uk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "HolidayTree UK — Editorial Luxury & Package Holidays Demo Website",
+  "scripts": {
+    "dev": "vite --port 5173 --open",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  },
+  "dependencies": {
+    "motion": "^14.14.0"
+  }
+}

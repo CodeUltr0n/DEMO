@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>HolidayTree UK | Curated Sanctuary Escapes &amp; ATOL-Protected Packages — holidaytree.uk</title>
+  <meta
+    name="description"
+    content="HolidayTree UK (holidaytree.uk) pairs boutique editorial curation with flexible ATOL-protected package holidays, £19pp deposits, and monthly payment plans from 8 UK airports."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  >
+  <link
+    rel="preload"
+    as="image"
+    href="/images/hero-sanctuary.webp"
+    fetchpriority="high"
+    type="image/webp"
+  >
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- FIXED HEADER: Morphs smoothly from hero overlay to crisp white bar -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button
+          type="button"
+          class="menu-trigger"
+          id="open-split-menu"
+          aria-label="Open full navigation menu"
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="header-links" aria-label="Primary">
+          <a href="#experiences">Sun &amp; Sea</a>
+          <a href="#packages">Offers</a>
+          <a href="#story">Our Story</a>
+          <a href="#perks">Perks</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+
+      <a class="site-logo" href="#top" aria-label="HolidayTree UK home">
+        <span class="site-logo__mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22V8"></path>
+            <path d="M5 12c0-4.5 3.1-8 7-9 3.9 1 7 4.5 7 9-2.2 0-4.8-.9-7-3-2.2 2.1-4.8 3-7 3z"></path>
+            <path d="M8 16c1.5 1 2.7 1.3 4 1.3s2.5-.3 4-1.3"></path>
+          </svg>
+        </span>
+        <span class="site-logo__wordmark">HOLIDAYTREE</span>
+      </a>
+
+      <div class="header-right">
+        <button type="button" class="btn btn--accent" id="header-enquire-btn">
+          Tailor &amp; Book
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO PORTAL STAGE: Full-bleed edge-to-edge shrinks into centered portrait portal on scroll -->
+    <section class="hero-stage" id="hero-stage" aria-labelledby="main-heading">
+      <div class="hero-sticky">
+        <div class="hero-portal-frame" id="hero-portal-frame">
+          <img
+            src="/images/hero-sanctuary.webp"
+            alt="Sunlit Mediterranean coastal sanctuary courtyard and infinity pool framed by olive trees overlooking the turquoise bay"
+            width="1600"
+            height="900"
+            fetchpriority="high"
+          >
+          <div class="hero-portal-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-overlay container" id="hero-overlay">
+          <div class="hero-copy">
+            <span class="eyebrow eyebrow--on-dark">London Concierge · holidaytree.uk</span>
+            <h1 id="main-heading" tabindex="-1" class="hero-title">
+              Unhurried sanctuaries, <em>effortlessly</em> packaged from the UK.
+            </h1>
+          </div>
+
+          <search>
+            <form class="floating-pill-finder" id="holiday-search-form" action="#packages" method="GET" aria-labelledby="finder-heading">
+              <h2 id="finder-heading" class="visually-hidden">Search UK Holiday Packages</h2>
+
+              <div class="pill-field">
+                <label for="search-destination">Destination</label>
+                <input
+                  type="search"
+                  id="search-destination"
+                  name="destination"
+                  list="destination-suggestions"
+                  placeholder="Tenerife, Antalya, Crete…"
+                  autocomplete="off"
+                >
+                <datalist id="destination-suggestions">
+                  <option value="Tenerife"></option>
+                  <option value="Antalya"></option>
+                  <option value="Crete"></option>
+                  <option value="Majorca"></option>
+                  <option value="Marrakech"></option>
+                  <option value="Algarve"></option>
+                  <option value="Maldives"></option>
+                  <option value="Rome"></option>
+                </datalist>
+              </div>
+
+              <div class="pill-divider" aria-hidden="true"></div>
+
+              <div class="pill-field">
+                <label for="search-airport">UK Airport</label>
+                <select id="search-airport" name="airport"></select>
+              </div>
+
+              <div class="pill-divider" aria-hidden="true"></div>
+
+              <div class="pill-field">
+                <label for="search-month">Departure</label>
+                <select id="search-month" name="month">
+                  <option value="April 2026">April 2026</option>
+                  <option value="May 2026" selected>May 2026</option>
+                  <option value="June 2026">June 2026</option>
+                  <option value="July 2026">July 2026</option>
+                  <option value="September 2026">September 2026</option>
+                  <option value="October 2026">October 2026</option>
+                  <option value="November 2026">November 2026</option>
+                </select>
+              </div>
+
+              <div class="pill-divider" aria-hidden="true"></div>
+
+              <div class="pill-field">
+                <label for="search-nights">Nights &amp; Guests</label>
+                <div class="pill-pair">
+                  <select id="search-nights" name="nights" aria-label="Stay duration">
+                    <option value="3">3 Nights</option>
+                    <option value="5">5 Nights</option>
+                    <option value="7" selected>7 Nights</option>
+                    <option value="10">10 Nights</option>
+                    <option value="14">14 Nights</option>
+                  </select>
+                  <select id="search-guests" name="guests" aria-label="Number of travellers">
+                    <option value="1">1 Adult</option>
+                    <option value="2" selected>2 Adults</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="6">6 Guests</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn--accent pill-submit">
+                Search Holidays
+              </button>
+            </form>
+          </search>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GALLERY INTRO MANIFESTO & MINIMALIST TRUST BAR -->
+    <section class="manifesto-section" aria-labelledby="manifesto-heading">
+      <div class="container manifesto-inner reveal-on-scroll">
+        <span class="eyebrow">HolidayTree UK · Departing 8 Regional Airports</span>
+        <h2 id="manifesto-heading" class="manifesto-title">
+          Reawaken your sense of escape
+        </h2>
+        <p class="manifesto-lead">
+          There is a quieter way to book sun-drenched sanctuaries, where transparent UK package pricing meets thoughtful boutique care. Lock in flights and handpicked hotels from £19 per person with full ATOL protection, then spread the rest gently over monthly instalments.
+        </p>
+
+        <ul class="manifesto-icons" aria-label="HolidayTree UK Key Assurances">
+          <li>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M12 3l7 3v5c0 4.9-3 9.3-7 10.9C8 20.3 5 15.9 5 11V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>ATOL Protected</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>£19pp Deposits</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            <span>8 UK Airports</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            <span>Free UK Lounge</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>Monthly Splits</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M12 2l2.9 6.1 6.7.9-4.8 4.7 1.2 6.6L12 17.2 6 20.3l1.2-6.6L2.4 9l6.7-.9z"/></svg>
+            <span>Best Price Promise</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>London Concierge</span>
+          </li>
+        </ul>
+
+        <div class="manifesto-bar">
+          <div class="manifesto-rating">
+            <strong>4.9 / 5.0</strong>
+            <span>★★★★★ Verified UK Travellers</span>
+          </div>
+          <div class="manifesto-direct">
+            <span>Best Available Package Rate</span>
+            <button type="button" class="btn btn--accent" id="manifesto-book-btn">
+              Request Quote
+            </button>
+          </div>
+          <div class="manifesto-rating">
+            <strong>ATOL &amp; ABTA Aligned</strong>
+            <span>Full UK Package Protection</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FULL-SCREEN HORIZONTAL EXPERIENCE CHAPTER STAGE (Vineyard Sleep / Eat / Play / Meet) -->
+    <section id="experiences" class="chapter-stage" aria-labelledby="chapter-active-title">
+      <div class="chapter-backgrounds" id="chapter-backgrounds" aria-hidden="true"></div>
+      <div class="chapter-scrim" aria-hidden="true"></div>
+
+      <div class="chapter-foreground container">
+        <span class="chapter-ghost chapter-ghost--left" id="chapter-prev-label" aria-hidden="true">Cities</span>
+
+        <div class="chapter-center">
+          <h2 id="chapter-active-title" class="chapter-title">Sun &amp; Sea</h2>
+          <p class="chapter-subtitle" id="chapter-active-subtitle">Golden shorelines from £19pp deposit</p>
+          <p class="chapter-desc" id="chapter-active-desc"></p>
+          <div class="chapter-actions">
+            <button type="button" class="btn btn--accent" id="chapter-enquire-btn">Tailor Beach Stay</button>
+            <button type="button" class="btn btn--outline-light" id="chapter-explore-btn">Discover Beach Deals</button>
+          </div>
+        </div>
+
+        <span class="chapter-ghost chapter-ghost--right" id="chapter-next-label" aria-hidden="true">All-Inclusive</span>
+
+        <div class="chapter-progress">
+          <div class="chapter-progress__track" aria-hidden="true">
+            <div class="chapter-progress__bar" id="chapter-progress-bar"></div>
+          </div>
+          <span id="chapter-counter" class="chapter-counter">1 / 4</span>
+        </div>
+      </div>
+
+      <button type="button" class="chapter-next-circle" id="chapter-next-btn" aria-label="Next holiday experience">
+        <span class="cursor-bubble-inner">
+          <span>Next</span>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+        </span>
+      </button>
+    </section>
+
+    <!-- 4. EDITORIAL SPLIT STORY & 3-IMAGE GALLERY STRIP -->
+    <section id="story" class="editorial-split section-pad" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="editorial-split__grid">
+          <div class="editorial-split__left reveal-on-scroll">
+            <span class="eyebrow">Our Philosophy</span>
+            <h2 id="story-heading" class="section-title">
+              Unplug, reconnect, and travel <em>without</em> the noise
+            </h2>
+            <p class="section-lead">
+              Wake to coastal light across Spain, Turkey, Greece, Portugal, Morocco, and the Maldives. Like an independent heritage hotelier, we hand-vet every property rather than listing thousands of impersonal rooms — pairing flexible UK airline schedules with low upfront deposits and zero-stress airport perks.
+            </p>
+            <div style="margin-block-start:1.25rem;">
+              <a href="#packages" class="circle-nav-btn" aria-label="Scroll to handpicked holiday packages">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="editorial-split__right reveal-on-scroll">
+            <article class="sanctuary-row">
+              <img
+                src="/images/story-garden-estate.webp"
+                alt="Sunlit coastal olive garden breakfast terrace"
+                width="900"
+                height="1200"
+                loading="lazy"
+              >
+              <div class="sanctuary-row__copy">
+                <h3>Boutique Garden &amp; Coastal Escapes</h3>
+                <p>Intimate 5★ estates and adults-only lagoon retreats chosen for architecture, service, and calm setting.</p>
+                <div class="sanctuary-row__actions">
+                  <button type="button" class="btn btn--accent" data-filter-col="adults-only">View Sanctuaries</button>
+                  <button type="button" class="btn btn--outline" id="story-enquire-1">Request Quote</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="sanctuary-row">
+              <img
+                src="/images/pkg-majorca.webp"
+                alt="Pine-fringed Majorca white sand bay"
+                width="1200"
+                height="750"
+                loading="lazy"
+              >
+              <div class="sanctuary-row__copy">
+                <h3>All-Inclusive &amp; Family Classics</h3>
+                <p>Direct UK flights, 23kg hold bags, and all-inclusive dining from Costa Adeje to Antalya and Majorca.</p>
+                <div class="sanctuary-row__actions">
+                  <button type="button" class="btn btn--accent" data-filter-col="all-inclusive">View All-Inclusive</button>
+                  <button type="button" class="btn btn--outline" id="story-enquire-2">Tailor Family Trip</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="triptych-strip reveal-on-scroll" aria-label="Curated travel moments">
+          <figure>
+            <img src="/images/pkg-algarve.webp" alt="Algarve golden sandstone cliffs and turquoise cove" width="1200" height="750" loading="lazy">
+          </figure>
+          <figure>
+            <img src="/images/pkg-marrakech.webp" alt="Marrakech palace courtyard pool and palms" width="1200" height="750" loading="lazy">
+          </figure>
+          <figure>
+            <img src="/images/pkg-maldives.webp" alt="Maldives overwater lagoon villas at sunrise" width="1200" height="750" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SOFT SAGE TESTIMONIALS BAND (Vineyard sage green section) -->
+    <section class="sage-reviews-section section-pad" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="sage-reviews-header reveal-on-scroll">
+          <h2 id="reviews-heading" class="section-title">What Our Guests Say</h2>
+        </div>
+
+        <div class="sage-reviews-grid">
+          <article class="sage-review reveal-on-scroll">
+            <p class="sage-review__text">
+              “We secured seven nights at Iberostar Anthelia from Gatwick with just a £38 deposit for both of us. Starting the trip in the Gatwick executive lounge made all the difference.”
+            </p>
+            <div class="sage-review__meta">
+              <span>Charlotte W. · Gatwick to Tenerife</span>
+              <span aria-label="5 out of 5 stars">★★★★★</span>
+            </div>
+          </article>
+
+          <article class="sage-review reveal-on-scroll">
+            <p class="sage-review__text">
+              “HolidayTree beat an online package price for Antalya and arranged direct private transfers for our family of four. Having a real specialist in London on WhatsApp was effortless.”
+            </p>
+            <div class="sage-review__meta">
+              <span>Priya &amp; Rohan S. · Manchester to Antalya</span>
+              <span aria-label="5 out of 5 stars">★★★★★</span>
+            </div>
+          </article>
+
+          <article class="sage-review reveal-on-scroll">
+            <p class="sage-review__text">
+              “Our anniversary overwater lagoon villa in Crete felt curated down to the morning outbound flight and sunset dinner reservation. Seamless ATOL paperwork throughout.”
+            </p>
+            <div class="sage-review__meta">
+              <span>Eleanor M. · Heathrow to Crete</span>
+              <span aria-label="5 out of 5 stars">★★★★★</span>
+            </div>
+          </article>
+
+          <article class="sage-review reveal-on-scroll">
+            <p class="sage-review__text">
+              “Splitting our Maldives seaplane package over monthly payments with no interest let us upgrade to an All-Inclusive water villa. Truly calm, attentive service.”
+            </p>
+            <div class="sage-review__meta">
+              <span>Daniel &amp; Maya K. · Heathrow to Maldives</span>
+              <span aria-label="5 out of 5 stars">★★★★★</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPANDING CIRCULAR PORTAL FEATURE & MONTHLY PAYMENT CALCULATOR -->
+    <section id="perks" class="circular-portal-section" aria-labelledby="perks-heading">
+      <div class="circular-portal-stage" id="circular-portal-stage">
+        <div class="circular-portal-mask" id="circular-portal-mask">
+          <img
+            src="/images/perks-lounge.webp"
+            alt="Calm UK airport departure lounge with velvet armchairs and sunrise tarmac view"
+            width="1000"
+            height="750"
+            loading="lazy"
+          >
+          <div class="circular-portal-scrim" aria-hidden="true"></div>
+          <div class="circular-portal-copy container">
+            <span class="eyebrow eyebrow--on-dark">Complimentary 5★ Departure Perks</span>
+            <h2 id="perks-heading" class="circular-portal-title">
+              A calmer way to begin, pay monthly, and wander
+            </h2>
+            <p class="circular-portal-desc">
+              Qualifying 5★ stays include complimentary UK Airport Lounge passes or Fast-Track security, while low £19pp deposits let you lock in today’s fare and pay gently at your own pace.
+            </p>
+            <div>
+              <button type="button" class="btn btn--accent" id="portal-enquire-btn">
+                Check Lounge-Included Deals
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container payment-strip reveal-on-scroll">
+        <div class="payment-strip__copy">
+          <span class="eyebrow">Interest-Free Flexibility</span>
+          <h3 class="payment-strip__title">Monthly Payment Plan Preview</h3>
+          <p class="section-lead">
+            Enter any package fare to preview today’s £19pp deposit and interest-free monthly instalments ahead of departure.
+          </p>
+        </div>
+
+        <div class="payment-strip__calc">
+          <div class="calc-row">
+            <div class="form-field">
+              <label for="calc-price">Price pp (£)</label>
+              <input id="calc-price" type="number" min="150" max="10000" step="25" value="799">
+            </div>
+            <div class="form-field">
+              <label for="calc-guests">Travellers</label>
+              <select id="calc-guests">
+                <option value="1">1 Adult</option>
+                <option value="2" selected>2 Adults</option>
+                <option value="4">4 Guests</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="calc-months">Months</label>
+              <select id="calc-months">
+                <option value="4">4 Months</option>
+                <option value="6">6 Months</option>
+                <option value="8" selected>8 Months</option>
+                <option value="10">10 Months</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-result">
+            <p id="calc-deposit-out"></p>
+            <p id="calc-monthly-out" class="calc-monthly-num">£195 / mo</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SPECIAL INVITATIONS & CURATED UK PACKAGES (Vineyard Offers Carousel + Filter Grid) -->
+    <section id="packages" class="offers-section section-pad" aria-labelledby="packages-heading">
+      <div class="container">
+        <div class="offers-top reveal-on-scroll">
+          <div class="offers-intro">
+            <h2 id="packages-heading" class="section-title">Special Invitations and Escapes</h2>
+            <p class="section-lead">
+              Every package bundles return UK flights, hotel stay, and ATOL protection. Customise airport, board basis, nights, and monthly terms on any card.
+            </p>
+          </div>
+
+          <div class="offers-controls">
+            <label class="sort-control" for="sort-select">
+              <span>Sort</span>
+              <select id="sort-select" name="sort">
+                <option value="featured">Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Guest Rating</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="collection-bar">
+          <div id="collection-tablist" class="collection-tablist" role="tablist" aria-label="Holiday Collections"></div>
+          <button type="button" id="reset-filters-btn" class="reset-filter-btn" hidden>
+            Show All Escapes
+          </button>
+        </div>
+
+        <div id="results-live-status" class="results-live" role="status" aria-live="polite"></div>
+
+        <div id="packages-grid" class="packages-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. MINIMALIST HAIRLINE FAQ ACCORDION (Vineyard "Useful information") -->
+    <section id="faq" class="faq-section section-pad" aria-labelledby="faq-heading">
+      <div class="container faq-container reveal-on-scroll">
+        <h2 id="faq-heading" class="faq-heading">Useful information</h2>
+        <div id="faq-list" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- 9. 5-TILE PHOTO GALLERY WITH PROGRESS & NEXT BUTTON (Vineyard Instagram Strip) -->
+    <section class="gallery-section section-pad" aria-label="HolidayTree Visual Journal">
+      <div class="container">
+        <div class="gallery-viewport" id="gallery-viewport">
+          <div class="gallery-track" id="gallery-track"></div>
+          <div class="gallery-cursor-next" id="gallery-cursor-next" aria-hidden="true">
+            <span class="cursor-bubble-inner cursor-bubble-inner--light">
+              <span>Next</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+            </span>
+          </div>
+        </div>
+        <div class="gallery-footer">
+          <div class="gallery-progress">
+            <div class="gallery-progress__track" aria-hidden="true">
+              <div class="gallery-progress__bar" id="gallery-progress-bar"></div>
+            </div>
+            <span id="gallery-counter">1 / 2</span>
+          </div>
+          <div class="gallery-arrows">
+            <button type="button" class="circle-nav-btn" id="gallery-prev-btn" aria-label="Previous gallery photos">
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="11 18 5 12 11 6"/></svg>
+            </button>
+            <button type="button" class="circle-nav-btn" id="gallery-next-btn" aria-label="Next gallery photos">
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. ARCHITECTURAL CHARCOAL FOOTER (Inspired by Vineyard Footer + Botanical Image Peek) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-crest" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22V8"></path>
+            <path d="M5 12c0-4.5 3.1-8 7-9 3.9 1 7 4.5 7 9-2.2 0-4.8-.9-7-3-2.2 2.1-4.8 3-7 3z"></path>
+            <path d="M8 16c1.5 1 2.7 1.3 4 1.3s2.5-.3 4-1.3"></path>
+          </svg>
+        </div>
+        <p class="footer-tagline">Curated warmth, coastal calm, and ATOL certainty — departing the UK</p>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-giant-nav">
+          <span class="footer-col-label">Discover HolidayTree</span>
+          <ul class="footer-big-links">
+            <li><a href="#packages" data-footer-col="beach">Sun &amp; Sea</a></li>
+            <li><a href="#packages" data-footer-col="all-inclusive">All-Inclusive</a></li>
+            <li><a href="#packages" data-footer-col="adults-only">Sanctuary</a></li>
+            <li><a href="#packages" data-footer-col="city">Cities</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="footer-col-label">Beach &amp; Islands</span>
+          <ul class="footer-small-links">
+            <li><a href="#packages">Costa Adeje, Tenerife</a></li>
+            <li><a href="#packages">Lara Beach, Antalya</a></li>
+            <li><a href="#packages">Playa de Muro, Majorca</a></li>
+            <li><a href="#packages">Analipsi, Crete</a></li>
+            <li><a href="#packages">Albufeira, Algarve</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="footer-col-label">Long-Haul &amp; City</span>
+          <ul class="footer-small-links">
+            <li><a href="#packages">Marrakech Palaces</a></li>
+            <li><a href="#packages">South Ari Atoll, Maldives</a></li>
+            <li><a href="#packages">Historic Centre, Rome</a></li>
+            <li><a href="#perks">Monthly Payment Plan</a></li>
+            <li><a href="#faq">ATOL Financial Protection</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="footer-col-label">UK Concierge</span>
+          <ul class="footer-small-links">
+            <li>London · Manchester · Birmingham</li>
+            <li>Edinburgh · Glasgow · Bristol</li>
+            <li>concierge@holidaytree.uk</li>
+            <li>+44 (0) 20 7946 0192</li>
+          </ul>
+          <div style="margin-block-start:1rem;">
+            <button type="button" class="btn btn--accent" id="footer-enquire-btn">Contact Us</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>4.9 / 5.0 UK Guest Rating · ATOL Protected Flight Packages</span>
+        <span>© 2026 HolidayTree (holidaytree.uk) · Client Demo</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FULL-SCREEN SPLIT EDITORIAL MENU DRAWER (Vineyard 01:06-01:18 style) -->
+  <dialog id="split-menu-dialog" class="split-menu-dialog" closedby="any" aria-labelledby="split-menu-title">
+    <div class="split-menu-layout">
+      <div class="split-menu-left">
+        <div class="split-menu-topbar">
+          <form method="dialog">
+            <button type="submit" value="close" class="split-menu-close" aria-label="Close navigation menu">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+              </svg>
+            </button>
+          </form>
+          <h1 id="split-menu-title" class="eyebrow">HolidayTree Directory</h1>
+        </div>
+
+        <div class="split-menu-columns">
+          <ul class="split-menu-primary" id="split-menu-primary">
+            <li><button type="button" class="split-nav-btn is-active" data-menu-key="sun" autofocus>Sun &amp; Sea</button></li>
+            <li><button type="button" class="split-nav-btn" data-menu-key="inclusive">All-Inclusive</button></li>
+            <li><button type="button" class="split-nav-btn" data-menu-key="sanctuary">Sanctuary</button></li>
+            <li><button type="button" class="split-nav-btn" data-menu-key="cities">City &amp; Long-Haul</button></li>
+            <li><button type="button" class="split-nav-btn" data-menu-key="perks">Perks &amp; Deposits</button></li>
+            <li><button type="button" class="split-nav-btn" data-menu-key="faq">Protection &amp; FAQ</button></li>
+          </ul>
+
+          <div class="split-menu-secondary" id="split-menu-secondary"></div>
+        </div>
+
+        <div class="split-menu-footer">
+          <div>
+            <p>London Travel Concierge · holidaytree.uk</p>
+            <p>concierge@holidaytree.uk · +44 (0) 20 7946 0192</p>
+          </div>
+          <button type="button" class="btn btn--dark" id="split-menu-enquire-btn">Request Quote</button>
+        </div>
+      </div>
+
+      <div class="split-menu-right">
+        <img
+          id="split-menu-photo"
+          src="/images/hero-sanctuary.webp"
+          alt="Luxury Mediterranean cliffside resort at golden hour"
+          width="1600"
+          height="900"
+        >
+      </div>
+    </div>
+  </dialog>
+
+  <!-- PACKAGE CUSTOMISER MODAL -->
+  <dialog id="package-modal" class="ht-dialog" closedby="any" aria-labelledby="pkg-modal-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <h1 id="pkg-modal-title" class="dialog-title">Package Details</h1>
+          <p id="pkg-modal-subtitle" class="dialog-subtitle"></p>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close" aria-label="Close package customiser">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="dialog-body">
+        <div class="modal-pkg-grid">
+          <div style="display:grid;gap:1rem;align-content:start;">
+            <div class="modal-pkg-photo">
+              <img id="pkg-modal-img" src="/images/pkg-tenerife.webp" alt="" width="1200" height="750">
+            </div>
+            <p id="pkg-modal-summary" class="section-lead"></p>
+            <ul id="pkg-modal-highlights" class="package-card__highlights"></ul>
+          </div>
+
+          <div style="display:grid;gap:1rem;align-content:start;">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="modal-airport">UK Departure Airport</label>
+                <select id="modal-airport"></select>
+              </div>
+              <div class="form-field">
+                <label for="modal-board">Board Basis</label>
+                <select id="modal-board"></select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="modal-nights">Stay Duration</label>
+                <select id="modal-nights"></select>
+              </div>
+              <div class="form-field">
+                <label for="modal-guests">Travellers</label>
+                <select id="modal-guests">
+                  <option value="1">1 Adult</option>
+                  <option value="2" selected>2 Adults</option>
+                  <option value="3">3 Travellers</option>
+                  <option value="4">Family (4)</option>
+                  <option value="6">Group (6)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="modal-summary-box">
+              <div class="modal-price-row">
+                <span style="font-size:0.78125rem;color:var(--ink-secondary);">Package Total (ATOL Protected)</span>
+                <span id="modal-price-pp" style="font-weight:700;color:var(--color-accent);"></span>
+              </div>
+              <p id="modal-price-total" class="modal-total-num"></p>
+              <p id="modal-deposit-today" style="font-size:0.78125rem;font-weight:600;color:var(--color-accent);"></p>
+              <p id="modal-monthly-plan" style="font-size:0.78125rem;color:var(--ink-secondary);"></p>
+            </div>
+
+            <form id="modal-quote-form" class="form-grid">
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="quote-name">Full Name</label>
+                  <input id="quote-name" name="guestName" type="text" autocomplete="name" required placeholder="e.g. Oliver Bennett">
+                </div>
+                <div class="form-field">
+                  <label for="quote-email">Email Address</label>
+                  <input id="quote-email" name="guestEmail" type="email" autocomplete="email" required placeholder="name@example.co.uk">
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="quote-phone">UK Mobile or WhatsApp (Optional)</label>
+                <input id="quote-phone" name="guestPhone" type="tel" autocomplete="tel" placeholder="+44 7700 900077">
+              </div>
+              <button type="submit" class="btn btn--accent" autofocus>
+                Hold Quote &amp; Send ATOL Breakdown
+              </button>
+            </form>
+
+            <div id="modal-quote-feedback" class="toast-banner" role="status" aria-live="polite" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- BESPOKE ENQUIRY DIALOG -->
+  <dialog id="enquiry-modal" class="ht-dialog ht-dialog--narrow" closedby="any" aria-labelledby="enq-modal-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <h1 id="enq-modal-title" class="dialog-title">Tailor Your Holiday Brief</h1>
+          <p class="dialog-subtitle">Personal concierge quote from HolidayTree UK</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close" aria-label="Close bespoke enquiry">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="dialog-body">
+        <form id="concierge-enquiry-form" class="form-grid">
+          <div class="form-field">
+            <label for="enq-name">Your Full Name</label>
+            <input id="enq-name" name="name" type="text" autocomplete="name" required autofocus placeholder="e.g. Amelia Patel">
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="enq-email">Email Address</label>
+              <input id="enq-email" name="email" type="email" autocomplete="email" required placeholder="amelia@example.co.uk">
+            </div>
+            <div class="form-field">
+              <label for="enq-destination">Preferred Destination</label>
+              <input id="enq-destination" name="destination" type="text" required placeholder="e.g. Tenerife, Greece, Maldives">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="enq-notes">Departure Airport, Dates &amp; Preferences</label>
+            <textarea id="enq-notes" name="notes" rows="3" placeholder="Departing Gatwick or Manchester in June, 7 nights, 2 adults, All-Inclusive or sea view…"></textarea>
+          </div>
+          <button type="submit" class="btn btn--accent">Send Brief to HolidayTree Concierge</button>
+        </form>
+
+        <div id="enq-feedback" class="toast-banner" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
