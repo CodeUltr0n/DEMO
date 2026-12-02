@@ -435,8 +435,9 @@
   }
 
   .chapter-stage {
+    --chapter-mobile-min: clamp(28rem, 68dvh, 38rem);
     display: block;
-    min-block-size: clamp(28rem, 68dvh, 38rem);
+    min-block-size: var(--chapter-mobile-min);
   }
 
   .chapter-foreground {
@@ -454,8 +455,9 @@
 
   .chapter-touch-scroller {
     display: flex;
+    align-items: stretch;
     inline-size: 100%;
-    min-block-size: clamp(28rem, 68dvh, 38rem);
+    min-block-size: var(--chapter-mobile-min);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
@@ -469,12 +471,13 @@
   .chapter-touch-slide {
     position: relative;
     flex: 0 0 100%;
+    min-block-size: var(--chapter-mobile-min);
     scroll-snap-align: start;
     display: grid;
     align-content: center;
     justify-items: center;
     text-align: center;
-    padding: 3.5rem var(--gutter) 4.5rem;
+    padding: 3.5rem var(--gutter) 5rem;
     overflow: clip;
   }
 

@@ -147,7 +147,7 @@ function attachMagneticNextCursor(
 ): void {
   if (!zoneEl || !cursorEl) return;
 
-  const canHover = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 64.01rem)').matches;
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!canHover || reduced) return;
 
@@ -196,7 +196,10 @@ function attachMagneticNextCursor(
   };
 
   zoneEl.addEventListener('pointerenter', (e) => {
-    if (e.pointerType === 'touch' || isTouchOrCompact()) return;
+    if (e.pointerType === 'touch' || isTouchOrCompact()) {
+      setCursorVisible(false);
+      return;
+    }
     const rect = zoneEl.getBoundingClientRect();
     const px = e.clientX - rect.left;
     const py = e.clientY - rect.top;
@@ -209,7 +212,10 @@ function attachMagneticNextCursor(
   });
 
   zoneEl.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch' || isTouchOrCompact()) return;
+    if (e.pointerType === 'touch' || isTouchOrCompact()) {
+      setCursorVisible(false);
+      return;
+    }
     const rect = zoneEl.getBoundingClientRect();
     const px = e.clientX - rect.left;
     const py = e.clientY - rect.top;
@@ -230,6 +236,14 @@ function attachMagneticNextCursor(
   zoneEl.addEventListener('pointerleave', () => {
     setCursorVisible(false);
   });
+
+  window.addEventListener(
+    'resize',
+    () => {
+      if (isTouchOrCompact()) setCursorVisible(false);
+    },
+    { passive: true }
+  );
 
   zoneEl.addEventListener('click', (e) => {
     if (isTouchOrCompact()) return;
@@ -282,7 +296,7 @@ function initChapterStage(): void {
     touchScroller.innerHTML = EXPERIENCE_CHAPTERS.map(
       (chap) => `
         <article class="chapter-touch-slide">
-          <img src="${chap.image}" alt="${chap.imageAlt}" width="1200" height="750" loading="lazy">
+          <img src="${chap.image}" alt="${chap.imageAlt}" width="1200" height="750" decoding="async">
           <div class="chapter-touch-slide__scrim" aria-hidden="true"></div>
           <div class="chapter-touch-slide__content">
             <h2 class="chapter-title">${chap.title}</h2>
