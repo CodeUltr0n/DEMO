@@ -240,6 +240,9 @@
       <div class="chapter-backgrounds" id="chapter-backgrounds" aria-hidden="true"></div>
       <div class="chapter-scrim" aria-hidden="true"></div>
 
+      <!-- Mobile & Tablet Touch Swipe Carousel (replaces desktop Next bubble) -->
+      <div class="chapter-touch-scroller" id="chapter-touch-scroller" aria-label="Swipe holiday experiences"></div>
+
       <div class="chapter-foreground container">
         <span class="chapter-ghost chapter-ghost--left" id="chapter-prev-label" aria-hidden="true">Cities</span>
 
@@ -291,7 +294,7 @@
           </div>
 
           <div class="editorial-split__right reveal-on-scroll">
-            <article class="sanctuary-row">
+            <article class="sanctuary-row is-clickable-card" data-filter-col="adults-only">
               <img
                 src="/images/story-garden-estate.webp"
                 alt="Sunlit coastal olive garden breakfast terrace"
@@ -309,7 +312,7 @@
               </div>
             </article>
 
-            <article class="sanctuary-row">
+            <article class="sanctuary-row is-clickable-card" data-filter-col="all-inclusive">
               <img
                 src="/images/pkg-majorca.webp"
                 alt="Pine-fringed Majorca white sand bay"
@@ -330,15 +333,18 @@
         </div>
 
         <div class="triptych-strip reveal-on-scroll" aria-label="Curated travel moments">
-          <figure>
+          <button type="button" class="triptych-card" data-open-pkg="pine-cliffs-algarve" aria-label="View Pine Cliffs Resort Algarve details">
             <img src="/images/pkg-algarve.webp" alt="Algarve golden sandstone cliffs and turquoise cove" width="1200" height="750" loading="lazy">
-          </figure>
-          <figure>
+            <span class="triptych-card__label">Albufeira, Algarve · View Info</span>
+          </button>
+          <button type="button" class="triptych-card" data-open-pkg="selman-marrakech" aria-label="View Selman Marrakech Palace details">
             <img src="/images/pkg-marrakech.webp" alt="Marrakech palace courtyard pool and palms" width="1200" height="750" loading="lazy">
-          </figure>
-          <figure>
+            <span class="triptych-card__label">Marrakech Palace · View Info</span>
+          </button>
+          <button type="button" class="triptych-card" data-open-pkg="constance-moofushi-maldives" aria-label="View Constance Moofushi Maldives details">
             <img src="/images/pkg-maldives.webp" alt="Maldives overwater lagoon villas at sunrise" width="1200" height="750" loading="lazy">
-          </figure>
+            <span class="triptych-card__label">South Ari Atoll · View Info</span>
+          </button>
         </div>
       </div>
     </section>
@@ -351,42 +357,42 @@
         </div>
 
         <div class="sage-reviews-grid">
-          <article class="sage-review reveal-on-scroll">
+          <article class="sage-review is-clickable-card" data-open-pkg="iberostar-anthelia-tenerife">
             <p class="sage-review__text">
               “We secured seven nights at Iberostar Anthelia from Gatwick with just a £38 deposit for both of us. Starting the trip in the Gatwick executive lounge made all the difference.”
             </p>
             <div class="sage-review__meta">
-              <span>Charlotte W. · Gatwick to Tenerife</span>
+              <button type="button" class="sage-review__link" data-open-pkg="iberostar-anthelia-tenerife">Charlotte W. · Iberostar Anthelia, Tenerife</button>
               <span aria-label="5 out of 5 stars">★★★★★</span>
             </div>
           </article>
 
-          <article class="sage-review reveal-on-scroll">
+          <article class="sage-review is-clickable-card" data-open-pkg="titanic-mardan-palace-antalya">
             <p class="sage-review__text">
               “HolidayTree beat an online package price for Antalya and arranged direct private transfers for our family of four. Having a real specialist in London on WhatsApp was effortless.”
             </p>
             <div class="sage-review__meta">
-              <span>Priya &amp; Rohan S. · Manchester to Antalya</span>
+              <button type="button" class="sage-review__link" data-open-pkg="titanic-mardan-palace-antalya">Priya &amp; Rohan S. · Titanic Mardan, Antalya</button>
               <span aria-label="5 out of 5 stars">★★★★★</span>
             </div>
           </article>
 
-          <article class="sage-review reveal-on-scroll">
+          <article class="sage-review is-clickable-card" data-open-pkg="stella-island-crete">
             <p class="sage-review__text">
               “Our anniversary overwater lagoon villa in Crete felt curated down to the morning outbound flight and sunset dinner reservation. Seamless ATOL paperwork throughout.”
             </p>
             <div class="sage-review__meta">
-              <span>Eleanor M. · Heathrow to Crete</span>
+              <button type="button" class="sage-review__link" data-open-pkg="stella-island-crete">Eleanor M. · Stella Island, Crete</button>
               <span aria-label="5 out of 5 stars">★★★★★</span>
             </div>
           </article>
 
-          <article class="sage-review reveal-on-scroll">
+          <article class="sage-review is-clickable-card" data-open-pkg="constance-moofushi-maldives">
             <p class="sage-review__text">
               “Splitting our Maldives seaplane package over monthly payments with no interest let us upgrade to an All-Inclusive water villa. Truly calm, attentive service.”
             </p>
             <div class="sage-review__meta">
-              <span>Daniel &amp; Maya K. · Heathrow to Maldives</span>
+              <button type="button" class="sage-review__link" data-open-pkg="constance-moofushi-maldives">Daniel &amp; Maya K. · Constance Moofushi</button>
               <span aria-label="5 out of 5 stars">★★★★★</span>
             </div>
           </article>
@@ -679,10 +685,11 @@
 
       <div class="dialog-body">
         <div class="modal-pkg-grid">
-          <div style="display:grid;gap:1rem;align-content:start;">
+          <div style="display:grid;gap:0.9rem;align-content:start;">
             <div class="modal-pkg-photo">
               <img id="pkg-modal-img" src="/images/pkg-tenerife.webp" alt="" width="1200" height="750">
             </div>
+            <div id="pkg-modal-perks" class="modal-pkg-perks"></div>
             <p id="pkg-modal-summary" class="section-lead"></p>
             <ul id="pkg-modal-highlights" class="package-card__highlights"></ul>
           </div>

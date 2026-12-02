@@ -65,6 +65,7 @@ export function initPackageModal(): (pkg: HolidayPackage, state: SearchFilterSta
   const titleEl = document.getElementById('pkg-modal-title');
   const subtitleEl = document.getElementById('pkg-modal-subtitle');
   const imgEl = document.getElementById('pkg-modal-img') as HTMLImageElement | null;
+  const perksEl = document.getElementById('pkg-modal-perks');
   const summaryEl = document.getElementById('pkg-modal-summary');
   const highlightsEl = document.getElementById('pkg-modal-highlights');
   const airportSelect = document.getElementById('modal-airport') as HTMLSelectElement | null;
@@ -139,6 +140,12 @@ export function initPackageModal(): (pkg: HolidayPackage, state: SearchFilterSta
       imgEl.src = pkg.image;
       imgEl.alt = pkg.imageAlt;
     }
+    if (perksEl) {
+      const chips = [`★ ${pkg.rating} (${pkg.reviewsCount})`, ...pkg.perks];
+      perksEl.innerHTML = chips
+        .map((chip) => `<span class="modal-perk-chip">${chip}</span>`)
+        .join('');
+    }
     if (summaryEl) summaryEl.textContent = pkg.editorialSummary;
     if (highlightsEl) {
       highlightsEl.innerHTML = pkg.highlights
@@ -181,7 +188,7 @@ export function initPackageModal(): (pkg: HolidayPackage, state: SearchFilterSta
     }
 
     recalculate();
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
   };
 }
 
@@ -217,6 +224,6 @@ export function initEnquiryModal(): (prefill?: string) => void {
     if (destInput && prefill) {
       destInput.value = prefill;
     }
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
   };
 }

@@ -53,6 +53,16 @@ const state: {
 let openPackageModal: (pkg: HolidayPackage, s: SearchFilterState) => void = () => {};
 let openEnquiryModal: (prefill?: string) => void = () => {};
 
+function isTouchOrCompact(): boolean {
+  return matchMedia('(max-width: 64rem), (hover: none), (pointer: coarse)').matches;
+}
+
+function openPackageById(id?: string): void {
+  if (!id) return;
+  const pkg = HOLIDAY_PACKAGES.find((p) => p.id === id);
+  if (pkg) openPackageModal(pkg, state.search);
+}
+
 function scrollToSection(id: string): void {
   const behavior: ScrollBehavior = matchMedia('(prefers-reduced-motion: reduce)').matches
     ? 'auto'
@@ -127,7 +137,7 @@ function initScrollPortals(): void {
 }
 
 /* ==========================================================================
-   FRAMER MOTION MAGNETIC "NEXT" CURSOR (Only Visible When Cursor Is Inside Window)
+   FRAMER MOTION MAGNETIC "NEXT" CURSOR (Desktop Mouse Only — Hidden on Mobile/Tablet)
    ========================================================================== */
 function attachMagneticNextCursor(
   zoneEl: HTMLElement | null,
@@ -137,7 +147,7 @@ function attachMagneticNextCursor(
 ): void {
   if (!zoneEl || !cursorEl) return;
 
-  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const canHover = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 64.01rem)').matches;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!canHover || reduced) return;
 
@@ -186,7 +196,7 @@ function attachMagneticNextCursor(
   };
 
   zoneEl.addEventListener('pointerenter', (e) => {
-    if (e.pointerType === 'touch') return;
+    if (e.pointerType === 'touch' || isTouchOrCompact()) return;
     const rect = zoneEl.getBoundingClientRect();
     const px = e.clientX - rect.left;
     const py = e.clientY - rect.top;
@@ -199,7 +209,7 @@ function attachMagneticNextCursor(
   });
 
   zoneEl.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch') return;
+    if (e.pointerType === 'touch' || isTouchOrCompact()) return;
     const rect = zoneEl.getBoundingClientRect();
     const px = e.clientX - rect.left;
     const py = e.clientY - rect.top;
@@ -222,6 +232,7 @@ function attachMagneticNextCursor(
   });
 
   zoneEl.addEventListener('click', (e) => {
+    if (isTouchOrCompact()) return;
     if ((e.target as Element | null)?.closest('#chapter-next-btn')) return;
     if (
       options.interactiveSelector &&
@@ -239,11 +250,12 @@ function attachMagneticNextCursor(
 }
 
 /* ==========================================================================
-   VINEYARD-STYLE HORIZONTAL EXPERIENCE STAGE (Sun & Sea / All-Inclusive / Sanctuary / Cities)
+   VINEYARD-STYLE EXPERIENCE STAGE (Desktop Mouse Crossfade + Mobile/Tablet Touch Snap Scroll)
    ========================================================================== */
 function initChapterStage(): void {
   const stageEl = document.getElementById('experiences');
   const bgContainer = document.getElementById('chapter-backgrounds');
+  const touchScroller = document.getElementById('chapter-touch-scroller');
   const centerEl = document.querySelector<HTMLElement>('.chapter-center');
   const titleEl = document.getElementById('chapter-active-title');
   const subtitleEl = document.getElementById('chapter-active-subtitle');
@@ -265,6 +277,53 @@ function initChapterStage(): void {
       </div>
     `
   ).join('');
+
+  if (touchScroller) {
+    touchScroller.innerHTML = EXPERIENCE_CHAPTERS.map(
+      (chap) => `
+        <article class="chapter-touch-slide">
+          <img src="${chap.image}" alt="${chap.imageAlt}" width="1200" height="750" loading="lazy">
+          <div class="chapter-touch-slide__scrim" aria-hidden="true"></div>
+          <div class="chapter-touch-slide__content">
+            <h2 class="chapter-title">${chap.title}</h2>
+            <p class="chapter-subtitle">${chap.subtitle}</p>
+            <p class="chapter-desc">${chap.description}</p>
+            <div class="chapter-actions">
+              <button type="button" class="btn btn--accent" data-chap-enquire="${chap.title}">${chap.primaryCta}</button>
+              <button type="button" class="btn btn--outline-light" data-chap-filter="${chap.collectionFilter}">${chap.secondaryCta}</button>
+            </div>
+          </div>
+        </article>
+      `
+    ).join('');
+
+    touchScroller.querySelectorAll<HTMLButtonElement>('[data-chap-enquire]').forEach((btn) => {
+      btn.addEventListener('click', () => openEnquiryModal(btn.dataset.chapEnquire));
+    });
+    touchScroller.querySelectorAll<HTMLButtonElement>('[data-chap-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navigateToCollection((btn.dataset.chapFilter as CollectionId) || 'all');
+      });
+    });
+
+    touchScroller.addEventListener(
+      'scroll',
+      () => {
+        const w = touchScroller.clientWidth || 1;
+        const total = EXPERIENCE_CHAPTERS.length;
+        const rawIndex = Math.round(touchScroller.scrollLeft / w);
+        const clamped = Math.min(total - 1, Math.max(0, rawIndex));
+        const ratio = Math.min(1, Math.max(0, touchScroller.scrollLeft / Math.max(1, w * (total - 1))));
+        if (progressBar) {
+          progressBar.style.transform = `translateX(${ratio * 300}%)`;
+        }
+        if (counterEl) {
+          counterEl.textContent = `${clamped + 1} / ${total}`;
+        }
+      },
+      { passive: true }
+    );
+  }
 
   const slides = Array.from(bgContainer.querySelectorAll<HTMLElement>('.chapter-bg-slide'));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -331,7 +390,7 @@ function initChapterStage(): void {
 }
 
 /* ==========================================================================
-   CURATED PACKAGES & COLLECTION TABS
+   CURATED PACKAGES & COLLECTION TABS (Full Card Click Sensitive)
    ========================================================================== */
 function getFilteredPackages(): HolidayPackage[] {
   const q = state.query.trim().toLowerCase();
@@ -421,7 +480,7 @@ function renderPackages(animateCards = false): void {
       const monthlyPp = Math.round((pricePp - pkg.depositPp) / 8);
 
       return `
-        <article class="package-card">
+        <article class="package-card" data-card-pkg="${pkg.id}">
           <div class="package-card__media">
             <img
               src="${pkg.image}"
@@ -475,10 +534,18 @@ function renderPackages(animateCards = false): void {
     })
     .join('');
 
+  for (const card of grid.querySelectorAll<HTMLElement>('.package-card')) {
+    card.addEventListener('click', (e) => {
+      if (window.getSelection()?.toString()) return;
+      const target = e.target as Element | null;
+      if (target?.closest('[data-open-pkg]')) return;
+      openPackageById(card.dataset.cardPkg);
+    });
+  }
+
   for (const btn of grid.querySelectorAll<HTMLButtonElement>('[data-open-pkg]')) {
     btn.addEventListener('click', () => {
-      const pkg = HOLIDAY_PACKAGES.find((p) => p.id === btn.dataset.openPkg);
-      if (pkg) openPackageModal(pkg, state.search);
+      openPackageById(btn.dataset.openPkg);
     });
   }
 
@@ -577,7 +644,7 @@ function renderCollectionTabs(): void {
 }
 
 /* ==========================================================================
-   5-TILE GALLERY CAROUSEL (Framer Motion Smooth Track + Mouse-Only Next Bubble)
+   VISUAL JOURNAL GALLERY (Desktop Next Bubble + Mobile/Tablet Native Touch Scroll + Tap Info)
    ========================================================================== */
 function initGalleryCarousel(): void {
   const viewport = document.getElementById('gallery-viewport');
@@ -588,20 +655,45 @@ function initGalleryCarousel(): void {
   const bar = document.getElementById('gallery-progress-bar');
   const counter = document.getElementById('gallery-counter');
 
-  if (!track) return;
+  if (!track || !viewport) return;
 
   track.innerHTML = GALLERY_SLIDES.map(
     (s) => `
-      <figure class="gallery-slide">
+      <button
+        type="button"
+        class="gallery-slide"
+        data-gallery-pkg="${s.packageId}"
+        aria-label="View resort info: ${s.caption}"
+      >
         <img src="${s.image}" alt="${s.alt}" width="1200" height="750" loading="lazy">
-      </figure>
+        <span class="gallery-slide__caption">${s.caption}</span>
+      </button>
     `
   ).join('');
 
-  const getPerPage = (): number => (window.innerWidth >= 832 ? 5 : 2);
+  track.querySelectorAll<HTMLButtonElement>('[data-gallery-pkg]').forEach((slideBtn) => {
+    slideBtn.addEventListener('click', (e) => {
+      const overCaption = (e.target as Element | null)?.closest('.gallery-slide__caption');
+      if (isTouchOrCompact() || overCaption) {
+        openPackageById(slideBtn.dataset.galleryPkg);
+      }
+    });
+  });
+
+  const getPerPage = (): number => (window.innerWidth >= 1025 ? 5 : 2);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const syncGallery = (withMotion: boolean): void => {
+    if (isTouchOrCompact()) {
+      track.style.transform = '';
+      if (bar) {
+        bar.style.inlineSize = '30%';
+        bar.style.transform = 'translateX(0%)';
+      }
+      if (counter) counter.textContent = 'Swipe to explore';
+      return;
+    }
+
     const perPage = getPerPage();
     const totalPages = Math.ceil(GALLERY_SLIDES.length / perPage);
     if (state.galleryPage >= totalPages) state.galleryPage = 0;
@@ -630,6 +722,25 @@ function initGalleryCarousel(): void {
     if (counter) counter.textContent = `${state.galleryPage + 1} / ${totalPages}`;
   };
 
+  viewport.addEventListener(
+    'scroll',
+    () => {
+      if (!isTouchOrCompact()) return;
+      const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+      const ratio = Math.min(1, Math.max(0, viewport.scrollLeft / maxScroll));
+      if (bar) {
+        bar.style.inlineSize = '30%';
+        bar.style.transform = `translateX(${ratio * 233}%)`;
+      }
+      const approxSlide = Math.min(
+        GALLERY_SLIDES.length,
+        Math.max(1, Math.round(ratio * (GALLERY_SLIDES.length - 1)) + 1)
+      );
+      if (counter) counter.textContent = `${approxSlide} / ${GALLERY_SLIDES.length}`;
+    },
+    { passive: true }
+  );
+
   const advanceGallery = (): void => {
     const totalPages = Math.ceil(GALLERY_SLIDES.length / getPerPage());
     state.galleryPage = (state.galleryPage + 1) % totalPages;
@@ -644,7 +755,9 @@ function initGalleryCarousel(): void {
 
   nextBtn?.addEventListener('click', advanceGallery);
 
-  attachMagneticNextCursor(viewport, cursorNext, advanceGallery);
+  attachMagneticNextCursor(viewport, cursorNext, advanceGallery, {
+    interactiveSelector: '.gallery-slide__caption',
+  });
 
   window.addEventListener('resize', () => syncGallery(false), { passive: true });
   syncGallery(false);
@@ -764,6 +877,30 @@ function initMotionReveals(): void {
   );
 }
 
+/* ==========================================================================
+   ALL-CARD CLICK BINDINGS (Triptych, Sanctuary Rows, Guest Reviews)
+   ========================================================================== */
+function initCardInteractions(): void {
+  document.querySelectorAll<HTMLElement>('[data-open-pkg]').forEach((el) => {
+    if (el.closest('#packages-grid')) return;
+    el.addEventListener('click', (e) => {
+      if (window.getSelection()?.toString()) return;
+      e.stopPropagation();
+      openPackageById(el.dataset.openPkg);
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-filter-col]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      if (window.getSelection()?.toString()) return;
+      const target = e.target as Element | null;
+      if (target?.closest('#story-enquire-1, #story-enquire-2')) return;
+      e.stopPropagation();
+      navigateToCollection((el.dataset.filterCol as CollectionId) || 'all');
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initDialogLightDismiss();
   openPackageModal = initPackageModal();
@@ -779,6 +916,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderFaqs();
   initMonthlyCalculator();
   initMotionReveals();
+  initCardInteractions();
 
   document.getElementById('header-enquire-btn')?.addEventListener('click', () => openEnquiryModal());
   document.getElementById('manifesto-book-btn')?.addEventListener('click', () => openEnquiryModal());
@@ -786,12 +924,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('story-enquire-2')?.addEventListener('click', () => openEnquiryModal('Family All-Inclusive'));
   document.getElementById('portal-enquire-btn')?.addEventListener('click', () => openEnquiryModal('5★ Lounge Included'));
   document.getElementById('footer-enquire-btn')?.addEventListener('click', () => openEnquiryModal());
-
-  document.querySelectorAll<HTMLElement>('[data-filter-col]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      navigateToCollection((btn.dataset.filterCol as CollectionId) || 'all');
-    });
-  });
 
   document.querySelectorAll<HTMLAnchorElement>('[data-footer-col]').forEach((link) => {
     link.addEventListener('click', (e) => {

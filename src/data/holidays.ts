@@ -69,6 +69,7 @@ export interface GallerySlide {
   image: string;
   alt: string;
   caption: string;
+  packageId: string;
 }
 
 export interface FaqItem {
@@ -423,16 +424,16 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
 ];
 
 export const GALLERY_SLIDES: GallerySlide[] = [
-  { image: '/images/pkg-maldives.webp', alt: 'Overwater lagoon jetty in Maldives', caption: 'South Ari Atoll · Maldives' },
-  { image: '/images/pkg-marrakech.webp', alt: 'Emerald palace pool in Marrakech', caption: 'Atlas Foothills · Marrakech' },
-  { image: '/images/pkg-algarve.webp', alt: 'Algarve sandstone cliffs at golden hour', caption: 'Praia da Falésia · Algarve' },
-  { image: '/images/pkg-majorca.webp', alt: 'Pine-fringed cove in Playa de Muro Majorca', caption: 'Alcudia Bay · Majorca' },
-  { image: '/images/perks-lounge.webp', alt: 'Calm UK airport departure lounge at sunrise', caption: 'Complimentary UK Lounge' },
-  { image: '/images/story-garden-estate.webp', alt: 'Sunlit coastal olive garden breakfast table', caption: 'Boutique Dining Gardens' },
-  { image: '/images/pkg-crete.webp', alt: 'Overwater sun decks in Crete', caption: 'Analipsi Lagoon · Crete' },
-  { image: '/images/pkg-antalya.webp', alt: 'Turkish Riviera palace pool', caption: 'Lara Beach · Antalya' },
-  { image: '/images/pkg-tenerife.webp', alt: 'Costa Adeje Atlantic infinity pool', caption: 'Costa Adeje · Tenerife' },
-  { image: '/images/pkg-europe-city.webp', alt: 'Historic Roman terrace at sunset', caption: 'Historic Centre · Rome' },
+  { image: '/images/pkg-maldives.webp', alt: 'Overwater lagoon jetty in Maldives', caption: 'South Ari Atoll · Maldives', packageId: 'constance-moofushi-maldives' },
+  { image: '/images/pkg-marrakech.webp', alt: 'Emerald palace pool in Marrakech', caption: 'Atlas Foothills · Marrakech', packageId: 'selman-marrakech' },
+  { image: '/images/pkg-algarve.webp', alt: 'Algarve sandstone cliffs at golden hour', caption: 'Praia da Falésia · Algarve', packageId: 'pine-cliffs-algarve' },
+  { image: '/images/pkg-majorca.webp', alt: 'Pine-fringed cove in Playa de Muro Majorca', caption: 'Alcudia Bay · Majorca', packageId: 'iberostar-playa-de-muro-majorca' },
+  { image: '/images/perks-lounge.webp', alt: 'Calm UK airport departure lounge at sunrise', caption: '5★ Lounge · Tenerife', packageId: 'iberostar-anthelia-tenerife' },
+  { image: '/images/story-garden-estate.webp', alt: 'Sunlit coastal olive garden breakfast table', caption: 'Sanctuary Gardens · Crete', packageId: 'stella-island-crete' },
+  { image: '/images/pkg-crete.webp', alt: 'Overwater sun decks in Crete', caption: 'Analipsi Lagoon · Crete', packageId: 'stella-island-crete' },
+  { image: '/images/pkg-antalya.webp', alt: 'Turkish Riviera palace pool', caption: 'Lara Beach · Antalya', packageId: 'titanic-mardan-palace-antalya' },
+  { image: '/images/pkg-tenerife.webp', alt: 'Costa Adeje Atlantic infinity pool', caption: 'Costa Adeje · Tenerife', packageId: 'iberostar-anthelia-tenerife' },
+  { image: '/images/pkg-europe-city.webp', alt: 'Historic Roman terrace at sunset', caption: 'Historic Centre · Rome', packageId: 'palazzo-roma-city-break' },
 ];
 
 export const FAQS: FaqItem[] = [
